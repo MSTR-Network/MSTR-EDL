@@ -1,0 +1,36 @@
+name: EDLs bauen
+
+on:
+  schedule:
+    - cron: "37 5 * * *"   # taeglich 05:37 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sources/**", "scripts/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-edl
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Listen bauen
+        run: python3 scripts/build_edl.py
+      - name: Nur bei Aenderungen committen
+        run: |
+          git add edl
+          if git diff --cached --quiet; then
+            echo "Keine Aenderungen"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "EDLs aktualisiert ($(date -u +%F))"
+          git push

@@ -1,0 +1,25 @@
+# Hoster-ASNs, die eigene Dienste nicht erreichen sollen.
+# Format: ASN  # Kommentar     Zeile mit "#" am Anfang = nicht aktiv
+
+211273  # hostvds / csoft
+9009    # M247 (auch viele VPN-Anbieter)
+14061   # DigitalOcean
+51167   # Contabo
+40021   # Contabo USA
+141995  # Contabo Asien
+63949   # Linode / Akamai
+20473   # Vultr
+45102   # Alibaba Cloud
+37963   # Alibaba Cloud China
+134963  # Alibaba Cloud Singapur
+132203  # Tencent Cloud
+45090   # Tencent Cloud China
+12876   # Scaleway
+53667   # FranTech / BuyVM
+
+# Bewusst aus: erst aktivieren, wenn von dort keine legitimen Zugriffe kommen
+#24940  # Hetzner
+#213230 # Hetzner Cloud
+#212317 # Hetzner Cloud
+#215859 # Hetzner Cloud
+#16276  # OVH
