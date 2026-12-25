@@ -2,6 +2,9 @@
 # Format: ASN  # Kommentar     Zeile mit "#" am Anfang = nicht aktiv
 
 211273  # hostvds / csoft
+218764  # hostvds / Cloud Software FZCO
+56971   # CloudBackbone / CGI Global
+202425  # IP Volume
 9009    # M247 (auch viele VPN-Anbieter)
 14061   # DigitalOcean
 51167   # Contabo
